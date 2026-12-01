@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!--
+  Author: Caden Young
+  Course: BMIS 235 - HTML-4
+  Tool 3: Step-by-step accounting practice (Ch 8-11)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Caden Young">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-Step Accounting Practice</title>
+
+<!-- loads the Playfair Display font from Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+<!-- the site's shared stylesheet -->
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  .tool { max-width: 860px; margin: 0 auto; }
+  .tool-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 18px; }
+  .chip { font: inherit; font-size: 15px; padding: 6px 14px; border: 2px solid #1a095c; border-radius: 20px;
+          background: #fff; color: #1a095c; cursor: pointer; }
+  .chip.on { background: #1a095c; color: #fff; }
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 18px; }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+  .plist { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow-y: auto; }
+  .plist button { width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 8px 10px; margin-bottom: 6px;
+                  border: 2px solid #c9c3e8; border-radius: 8px; background: #fff; color: #1a095c; cursor: pointer; }
+  .plist button.cur { border-color: #1a095c; background: #e7f6ff; }
+  .plist .done { float: right; color: #2e7d32; font-weight: bold; }
+  .card { background: #fff; border: 3px solid #1a095c; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 6px; font-size: 24px; }
+  .setup { background: #fffbe8; border-left: 5px solid #ffd966; padding: 10px 14px; line-height: 1.6; margin: 10px 0 0; max-width: none; font-size: 17px; }
+  .step { border: 2px solid #c9c3e8; border-radius: 10px; padding: 12px 14px; margin-top: 12px; }
+  .step.locked { display: none; }
+  .step.right { border-color: #2e7d32; }
+  .step-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .step-num { font-weight: bold; }
+  .ni { font-size: 12px; background: #1a095c; color: #ffd966; border-radius: 10px; padding: 2px 8px; margin-left: 6px; }
+  .tabs { display: flex; gap: 4px; }
+  .tab { font: inherit; font-size: 13px; padding: 4px 10px; border: 2px solid #1a095c; border-radius: 8px 8px 0 0;
+         background: #fff; color: #1a095c; cursor: pointer; }
+  .tab.on { background: #1a095c; color: #fff; }
+  .q { margin: 10px 0; font-size: 17px; line-height: 1.5; max-width: none; }
+  .ans { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ans input { font: inherit; font-size: 16px; padding: 6px 10px; border: 2px solid #1a095c; border-radius: 8px; width: 180px; }
+  .btn { font: inherit; font-size: 15px; padding: 6px 14px; border: none; border-radius: 8px; background: #1a095c; color: #fff; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #1a095c; border: 2px solid #1a095c; }
+  .opts { display: grid; gap: 6px; }
+  .opt { font: inherit; font-size: 15px; text-align: left; padding: 8px 12px; border: 2px solid #c9c3e8; border-radius: 8px;
+         background: #fff; color: #1a095c; cursor: pointer; }
+  .opt:hover { border-color: #1a095c; }
+  .opt.wrong { border-color: #c62828; background: #fdecea; }
+  .opt.correct { border-color: #2e7d32; background: #e8f5e9; }
+  .fb { margin-top: 8px; padding: 8px 12px; border-radius: 8px; line-height: 1.5; }
+  .fb.good { background: #e8f5e9; color: #1b5e20; }
+  .fb.bad { background: #fdecea; color: #8e1c1c; }
+  .walk { background: #e7f6ff; border-radius: 8px; padding: 10px 14px; line-height: 1.6; margin-top: 10px; }
+  .score { text-align: center; font-size: 16px; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 12px; }
+  .finish { text-align: center; font-size: 18px; padding: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html"><img src="img/home.png" alt="Home"></a>
+</nav>
+
+<div class="tool">
+  <h1>Step-by-Step Accounting Practice</h1>
+  <p class="score">Chapters 8–11 practice exercises, one step at a time. Each answer feeds the next step.
+     Stuck? Open <strong>Walk me through it</strong> on any step. Steps tagged
+     <span class="ni">Net income</span> show how the entry changes net income.</p>
+  <p class="score" id="score"></p>
+
+  <div class="tool-bar" id="chapters"></div>
+
+  <div class="layout">
+    <ul class="plist" id="plist" aria-label="Problems"></ul>
+    <div id="view"></div>
+  </div>
+</div>
+
+<footer>Built by Caden Young &middot; BMIS 235 &middot; Problems from my instructor's Ch 8–11 Practice Exercises</footer>
+
+<script src="practice-problems.js"></script>
+<script>
+  // ---------- saved progress (kept in this browser only) ----------
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem("acctPractice") || "{}"); } catch (e) { progress = {}; }
+  function save() { try { localStorage.setItem("acctPractice", JSON.stringify(progress)); } catch (e) {} }
+
+  let chapter = "all";
+  let current = 0;
+  const list = () => PROBLEMS.filter(p => chapter === "all" || p.ch === chapter);
+
+  // turn "$9,750", "40%", "(2,000)" into a number
+  function parseNum(text) {
+    let t = String(text).trim();
+    const neg = /^\(.*\)$/.test(t) || t.startsWith("-");
+    t = t.replace(/[^0-9.]/g, "");
+    if (t === "" || isNaN(Number(t))) return null;
+    return neg ? -Number(t) : Number(t);
+  }
+
+  function stepsDone(p) { return (progress[p.id] || []).length; }
+  function isDone(p) { return stepsDone(p) >= p.steps.length; }
+
+  function renderScore() {
+    const total = PROBLEMS.reduce((s, p) => s + p.steps.length, 0);
+    const done = PROBLEMS.reduce((s, p) => s + Math.min(stepsDone(p), p.steps.length), 0);
+    document.getElementById("score").textContent =
+      `Progress: ${done} of ${total} steps · ${PROBLEMS.filter(isDone).length} of ${PROBLEMS.length} problems finished`;
+  }
+
+  function renderChapters() {
+    const box = document.getElementById("chapters");
+    box.innerHTML = "";
+    [["all", "All chapters"], [8, "Ch 8 Receivables"], [9, "Ch 9 Long-lived assets"], [10, "Ch 10 Liabilities"], [11, "Ch 11 Equity"]]
+      .forEach(([v, label]) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (chapter === v ? " on" : "");
+        b.textContent = label;
+        b.onclick = () => { chapter = v; current = 0; renderAll(); };
+        box.appendChild(b);
+      });
+  }
+
+  function renderList() {
+    const ul = document.getElementById("plist");
+    ul.innerHTML = "";
+    list().forEach((p, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.className = i === current ? "cur" : "";
+      b.innerHTML = `<strong>${p.id}</strong>${isDone(p) ? '<span class="done">✓</span>' : ""}<br>${p.title}`;
+      b.onclick = () => { current = i; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderProblem() {
+    const view = document.getElementById("view");
+    const probs = list();
+    const p = probs[current];
+    const solved = progress[p.id] || [];
+    view.innerHTML = "";
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h2>${p.id} · ${p.title}</h2><p class="setup">${p.setup}</p>`;
+
+    p.steps.forEach((s, i) => {
+      const unlocked = i <= solved.length;
+      const st = document.createElement("div");
+      st.className = "step" + (unlocked ? "" : " locked") + (solved.includes(i) ? " right" : "");
+      st.innerHTML = `
+        <div class="step-head">
+          <span class="step-num">Step ${i + 1} of ${p.steps.length}${s.ni ? '<span class="ni">Net income</span>' : ""}</span>
+          <span class="tabs">
+            <button class="tab on" data-t="solve">Solve</button>
+            <button class="tab" data-t="walk">Walk me through it</button>
+          </span>
+        </div>
+        <p class="q">${s.q}</p>
+        <div class="pane-solve"></div>
+        <div class="pane-walk walk" hidden>${s.help}</div>`;
+      const solvePane = st.querySelector(".pane-solve");
+      const walkPane = st.querySelector(".pane-walk");
+
+      // tabs
+      st.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+        st.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+        const walk = t.dataset.t === "walk";
+        walkPane.hidden = !walk;
+        solvePane.hidden = walk;
+      });
+
+      const fb = document.createElement("div");
+      let misses = 0;
+
+      function markRight() {
+        fb.className = "fb good";
+        fb.innerHTML = `<strong>Correct.</strong> ${s.why}`;
+        if (!solved.includes(i)) { solved.push(i); progress[p.id] = solved; save(); }
+        st.classList.add("right");
+        renderScore(); renderList();
+        const next = card.querySelectorAll(".step")[i + 1];
+        if (next) { next.classList.remove("locked"); }
+        else { finish.hidden = false; }
+      }
+      function markWrong() {
+        misses++;
+        fb.className = "fb bad";
+        fb.innerHTML = misses >= 2
+          ? `Not quite. Try the <strong>Walk me through it</strong> tab, or <button class="btn ghost reveal">Show the answer</button>`
+          : "Not quite. Try again.";
+        const r = fb.querySelector(".reveal");
+        if (r) r.onclick = () => {
+          fb.className = "fb good";
+          const shown = s.type === "num" ? s.a.toLocaleString() : s.opts[s.a];
+          fb.innerHTML = `<strong>Answer:</strong> ${shown}. ${s.why}`;
+          if (!solved.includes(i)) { solved.push(i); progress[p.id] = solved; save(); }
+          renderScore(); renderList();
+          const next = card.querySelectorAll(".step")[i + 1];
+          if (next) next.classList.remove("locked"); else finish.hidden = false;
+        };
+      }
+
+      if (s.type === "num") {
+        const row = document.createElement("div");
+        row.className = "ans";
+        row.innerHTML = `<input type="text" inputmode="decimal" aria-label="Your answer" placeholder="Your answer">
+                         <button class="btn">Check</button>`;
+        const input = row.querySelector("input");
+        const check = () => {
+          const v = parseNum(input.value);
+          if (v === null) { fb.className = "fb bad"; fb.textContent = "Enter a number."; return; }
+          const tol = s.tol !== undefined ? s.tol : 0.5;
+          (Math.abs(v - s.a) <= tol) ? markRight() : markWrong();
+        };
+        row.querySelector("button").onclick = check;
+        input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+        if (solved.includes(i)) { input.value = s.a.toLocaleString(); fb.className = "fb good"; fb.innerHTML = `<strong>Correct.</strong> ${s.why}`; }
+        solvePane.appendChild(row);
+      } else {
+        const opts = document.createElement("div");
+        opts.className = "opts";
+        // shuffle the choices so the right answer isn't always in the same spot
+        const order = s.opts.map((_, k) => k).sort(() => Math.random() - 0.5);
+        order.forEach(k => {
+          const o = s.opts[k];
+          const b = document.createElement("button");
+          b.className = "opt" + (solved.includes(i) && k === s.a ? " correct" : "");
+          b.textContent = o;
+          b.onclick = () => {
+            if (k === s.a) { b.classList.add("correct"); markRight(); }
+            else { b.classList.add("wrong"); markWrong(); }
+          };
+          opts.appendChild(b);
+        });
+        if (solved.includes(i)) { fb.className = "fb good"; fb.innerHTML = `<strong>Correct.</strong> ${s.why}`; }
+        solvePane.appendChild(opts);
+      }
+      solvePane.appendChild(fb);
+      card.appendChild(st);
+    });
+
+    const finish = document.createElement("div");
+    finish.className = "finish";
+    finish.innerHTML = "✓ Problem complete.";
+    finish.hidden = !isDone(p);
+    card.appendChild(finish);
+
+    const navRow = document.createElement("div");
+    navRow.className = "nav-row";
+    navRow.innerHTML = `<button class="btn ghost" ${current === 0 ? "disabled" : ""}>← Previous</button>
+                        <button class="btn ghost reset">Reset this problem</button>
+                        <button class="btn" ${current === probs.length - 1 ? "disabled" : ""}>Next →</button>`;
+    const [prev, reset, next] = navRow.querySelectorAll("button");
+    prev.onclick = () => { current--; renderAll(); };
+    next.onclick = () => { current++; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    reset.onclick = () => { delete progress[p.id]; save(); renderAll(); };
+    card.appendChild(navRow);
+
+    view.appendChild(card);
+  }
+
+  function renderAll() { renderChapters(); renderList(); renderProblem(); renderScore(); }
+  renderAll();
+</script>
+</body>
+</html>
