@@ -62,3 +62,20 @@ footer {
 nav a:hover img {
     opacity: 0.75;
 }
+
+/* the three-line problem statement at the very top of the home page */
+.problem {
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 8px 24px;
+    background-color: #ffffff;
+    border: 3px solid #1a095c;
+    border-radius: 12px;
+}
+.problem h2 {
+    text-align: center;
+    color: #1a095c;
+}
+.problem p {
+    margin: 14px 0;
+}
