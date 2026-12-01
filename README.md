@@ -22,7 +22,7 @@ statements and net income.
 - `learn.html` + `learn-ch8.js` … `learn-ch11.js` + `learn-xref.js`: Tool 1 (one content file per chapter, plus the cross-chapter pop-ups)
 - `flashcards.html` + `flashcards-data.js`: Tool 2
 - `practice.html` + `practice-problems.js`: Tool 3
-- `styles.css`: shared brand (Playfair Display font, navy and pastel blue)
+- `styles.css`: shared brand (Young Serif font, navy and pastel blue)
 - `img/home.png`: the Home button used on every tool page
 
 ## Hosting
