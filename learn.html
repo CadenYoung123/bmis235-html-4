@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+  Author: Caden Young
+  Course: BMIS 235 - HTML-4
+  Tool 1: Chapter walkthroughs (Ch 8-11), visual and interactive
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Caden Young">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Walkthroughs (Ch 8–11)</title>
+
+<!-- loads the Playfair Display font from Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+<!-- the site's shared stylesheet -->
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  .wt { max-width: 1000px; margin: 0 auto; }
+  .wt p, .wt li { max-width: none; font-size: 17px; line-height: 1.65; margin: 10px 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 18px; }
+  .chip { font: inherit; font-size: 15px; padding: 6px 14px; border: 2px solid #1a095c; border-radius: 20px;
+          background: #fff; color: #1a095c; cursor: pointer; }
+  .chip.on { background: #1a095c; color: #fff; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  .slist { list-style: none; padding: 0; margin: 0; position: sticky; top: 10px; }
+  .slist button { width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 7px 10px; margin-bottom: 5px;
+                  border: 2px solid #c9c3e8; border-radius: 8px; background: #fff; color: #1a095c; cursor: pointer; }
+  .slist button.cur { border-color: #1a095c; background: #e7f6ff; font-weight: bold; }
+  .slist .seen { float: right; color: #2e7d32; }
+  .panel { background: #fff; border: 3px solid #1a095c; border-radius: 12px; padding: 18px 24px; }
+  .panel h2 { margin-top: 0; font-size: 26px; }
+  .panel h3 { font-size: 20px; margin: 18px 0 6px; }
+  .obj { font-size: 14px; color: #555; margin-bottom: 4px; }
+  .viz { background: #f7f5ff; border: 2px solid #c9c3e8; border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+  .viz-title { font-weight: bold; margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 6px 0; }
+  .row label { font-size: 14px; display: flex; flex-direction: column; gap: 3px; }
+  .row input, .row select { font: inherit; font-size: 15px; padding: 5px 8px; border: 2px solid #1a095c; border-radius: 6px; width: 130px; }
+  .row input[type=range] { width: 220px; padding: 0; border: none; }
+  .btn { font: inherit; font-size: 15px; padding: 6px 14px; border: none; border-radius: 8px; background: #1a095c; color: #fff; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #1a095c; border: 2px solid #1a095c; }
+  .out { margin-top: 10px; }
+  .big { font-size: 22px; font-weight: bold; }
+  .je { border-collapse: collapse; margin: 8px 0; font-size: 15px; min-width: 360px; background: #fff; }
+  .je td, .je th { padding: 4px 10px; border-bottom: 1px solid #ddd; text-align: left; }
+  .je td.n, .je th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .je td.cr { padding-left: 34px; }
+  .tbl { border-collapse: collapse; font-size: 15px; background: #fff; margin: 8px 0; }
+  .tbl th, .tbl td { border: 1px solid #c9c3e8; padding: 5px 9px; text-align: right; }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl th { background: #e7f6ff; }
+  .eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; text-align: center; margin: 8px 0; }
+  .eq div { background: #fff; border: 2px solid #c9c3e8; border-radius: 8px; padding: 6px; font-size: 14px; min-height: 22px; }
+  .eq .op { border: none; background: none; font-size: 20px; font-weight: bold; }
+  .eq .h { font-weight: bold; background: #1a095c; color: #fff; border-color: #1a095c; }
+  .ni { display: inline-block; font-size: 13px; background: #1a095c; color: #ffd966; border-radius: 10px; padding: 2px 9px; margin: 0 4px; }
+  .ni-box { border-left: 5px solid #ffd966; background: #fffbe8; padding: 8px 12px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+  .key { border-left: 5px solid #1a095c; background: #f4f0ff; padding: 8px 12px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+  .cards > div { background: #fff; border: 2px solid #c9c3e8; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+  .cards > div > b:first-child { display: block; margin-bottom: 4px; }
+  .good { color: #1b5e20; } .bad { color: #b71c1c; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-weight: bold; }
+  .pill.g { background: #e8f5e9; color: #1b5e20; } .pill.r { background: #fdecea; color: #b71c1c; } .pill.b { background: #e7f6ff; color: #1a095c; }
+  .stackbar { display: flex; height: 38px; border-radius: 8px; overflow: hidden; border: 2px solid #1a095c; margin: 8px 0; }
+  .stackbar div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; transition: width 0.3s; }
+  .timeline { position: relative; height: 70px; margin: 16px 8px 30px; }
+  .timeline .line { position: absolute; top: 30px; left: 0; right: 0; height: 4px; background: #1a095c; }
+  .timeline .seg { position: absolute; top: 18px; height: 28px; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+  .timeline .mk { position: absolute; top: 50px; transform: translateX(-50%); font-size: 12px; text-align: center; white-space: nowrap; }
+  .choice { font: inherit; font-size: 15px; padding: 6px 12px; margin: 3px; border: 2px solid #c9c3e8; border-radius: 8px; background: #fff; color: #1a095c; cursor: pointer; }
+  .choice.sel { border-color: #1a095c; background: #e7f6ff; }
+  .choice.right { border-color: #2e7d32; background: #e8f5e9; }
+  .choice.wrong { border-color: #c62828; background: #fdecea; }
+  .nav-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; }
+  /* cross-chapter links */
+  .x { font: inherit; font-size: inherit; background: #fff3c4; border: 1px dashed #b28900; border-radius: 6px; padding: 0 5px;
+       color: #1a095c; cursor: pointer; }
+  .x::before { content: "🔗 "; font-size: 12px; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(26, 9, 92, 0.45); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  .modal-bg[hidden] { display: none; }
+  .modal { background: #fff; border: 3px solid #1a095c; border-radius: 14px; max-width: 560px; padding: 18px 22px; }
+  .modal h3 { margin-top: 0; }
+  .modal p { font-size: 16px; line-height: 1.6; }
+  svg text { font-family: "Playfair Display", Georgia, serif; }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html"><img src="img/home.png" alt="Home"></a>
+</nav>
+
+<div class="wt">
+  <h1>Chapter Walkthroughs</h1>
+  <p style="text-align:center">Everything each chapter covers, one section at a time, with visuals you can change. Look for
+     <span class="ni">Net income</span> boxes that show how an entry changes net income, and
+     <button class="x" type="button" disabled>Ch __</button> links that explain how a concept connects to another chapter.</p>
+
+  <div class="bar" id="chapters"></div>
+  <div class="layout">
+    <ul class="slist" id="slist"></ul>
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <h3 id="mtitle"></h3>
+    <div id="mbody"></div>
+    <div class="nav-row">
+      <button class="btn ghost" id="mclose">Close</button>
+      <button class="btn" id="mgo">Open that section →</button>
+    </div>
+  </div>
+</div>
+
+<footer>Built by Caden Young &middot; BMIS 235 &middot; Based on my Ch 8–11 lecture slides and practice exercises</footer>
+
+<script>
+/* ===================== shared helpers used by every chapter ===================== */
+const WALK = {};     // filled in by learn-ch8.js ... learn-ch11.js
+const XREF = {};     // cross-chapter popups, also filled in by those files
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+// money: 1234.5 -> "$1,235" ; dec = number of decimals
+function m(n, dec = 0) {
+  const s = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return (n < 0 ? "−$" : "$") + s;
+}
+function v(root, name) { const el = $(`[name="${name}"]`, root); return el.type === "checkbox" ? el.checked : (el.tagName === "SELECT" ? el.value : Number(el.value) || 0); }
+// journal entry table: lines = [[account, debit, credit], ...]; debits first, credits indented
+function je(lines, title) {
+  const rows = lines.map(([a, d, c]) => `<tr><td class="${c ? "cr" : ""}">${a}</td><td class="n">${d ? m(d) : ""}</td><td class="n">${c ? m(c) : ""}</td></tr>`).join("");
+  return `${title ? `<div><b>${title}</b></div>` : ""}<table class="je"><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr>${rows}</table>`;
+}
+// accounting equation effects: [assets, liabilities, equity] as text
+function eq(a, l, e) {
+  return `<div class="eq"><div class="h">Assets</div><div class="op">=</div><div class="h">Liabilities</div><div class="op">+</div><div class="h">Stockholders' Equity</div>
+          <div>${a || "No effect"}</div><div class="op"></div><div>${l || "No effect"}</div><div class="op"></div><div>${e || "No effect"}</div></div>`;
+}
+function niBox(html) { return `<div class="ni-box"><span class="ni">Net income</span> ${html}</div>`; }
+// re-run fn whenever any input inside root changes
+function live(root, fn) { $$("input, select", root).forEach(el => el.addEventListener("input", fn)); fn(); }
+
+/* ===================== the page engine ===================== */
+let ch = 8, sec = 0;
+let seen = {};
+try { seen = JSON.parse(localStorage.getItem("walkSeen") || "{}"); } catch (e) {}
+
+function go(c, s) { ch = c; sec = s; location.hash = `ch${c}-${s + 1}`; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function render() {
+  const chapters = $("#chapters");
+  chapters.innerHTML = "";
+  Object.keys(WALK).forEach(k => {
+    const b = document.createElement("button");
+    b.className = "chip" + (Number(k) === ch ? " on" : "");
+    b.textContent = `Ch ${k} · ${WALK[k].title}`;
+    b.onclick = () => go(Number(k), 0);
+    chapters.appendChild(b);
+  });
+
+  const C = WALK[ch];
+  const S = C.sections[sec];
+  seen[`${ch}-${sec}`] = 1;
+  try { localStorage.setItem("walkSeen", JSON.stringify(seen)); } catch (e) {}
+
+  const list = $("#slist");
+  list.innerHTML = "";
+  C.sections.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button class="${i === sec ? "cur" : ""}">${i + 1}. ${s.title}${seen[`${ch}-${i}`] ? '<span class="seen">✓</span>' : ""}</button>`;
+    li.firstChild.onclick = () => go(ch, i);
+    list.appendChild(li);
+  });
+
+  const panel = $("#panel");
+  panel.innerHTML = `<div class="obj">Chapter ${ch} · ${S.obj || ""} · Section ${sec + 1} of ${C.sections.length}</div>
+    <h2>${S.title}</h2>${S.html}
+    <div class="nav-row">
+      <button class="btn ghost" id="prev" ${sec === 0 && ch === 8 ? "disabled" : ""}>← Back</button>
+      <button class="btn" id="next" ${sec === C.sections.length - 1 && ch === 11 ? "disabled" : ""}>Next →</button>
+    </div>`;
+  if (S.init) S.init(panel);
+  $$(".x", panel).forEach(b => b.onclick = () => openX(b.dataset.x));
+  $("#prev").onclick = () => sec > 0 ? go(ch, sec - 1) : go(ch - 1, WALK[ch - 1].sections.length - 1);
+  $("#next").onclick = () => sec < C.sections.length - 1 ? go(ch, sec + 1) : go(ch + 1, 0);
+}
+
+function openX(key) {
+  const x = XREF[key];
+  const idx = WALK[x.ch].sections.findIndex(s => s.id === x.id);
+  $("#mtitle").textContent = x.title;
+  $("#mbody").innerHTML = x.body;
+  $("#mgo").textContent = `Open Ch ${x.ch}: ${WALK[x.ch].sections[idx].title} →`;
+  $("#mgo").onclick = () => { closeX(); go(x.ch, idx); };
+  $("#modal").hidden = false;
+  $("#mclose").focus();
+}
+function closeX() { $("#modal").hidden = true; }
+$("#mclose").onclick = closeX;
+$("#modal").onclick = e => { if (e.target.id === "modal") closeX(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeX(); });
+</script>
+
+<!-- one file per chapter -->
+<script src="learn-ch8.js"></script>
+<script src="learn-ch9.js"></script>
+<script src="learn-ch10.js"></script>
+<script src="learn-ch11.js"></script>
+<script src="learn-xref.js"></script>
+
+<script>
+  // open the section named in the address (e.g. learn.html#ch9-3), otherwise Ch 8 section 1
+  const h = location.hash.match(/ch(\d+)-(\d+)/);
+  if (h && WALK[h[1]] && WALK[h[1]].sections[h[2] - 1]) { ch = Number(h[1]); sec = Number(h[2]) - 1; }
+  render();
+</script>
+</body>
+</html>
