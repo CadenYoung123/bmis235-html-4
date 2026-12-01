@@ -1,15 +1,31 @@
-# BMIS 235 · HTML-3 · Links + CSS: Your Own Site
+# BMIS 235 · HTML-4 · Accounting Study Tools (Path 2)
 
-**Name:** YOUR NAME
-**GU username:** YOUR-GU-USERNAME
+**By:** Caden Young
+**Live site:** _Cloudflare .pages.dev link goes here once deployed_
 
-My live page: https://YOUR-GITHUB-USERNAME.github.io/bmis235-html-3/
+Interactive study tools for Chapters 8–11 of my financial accounting class
+(receivables, long-lived assets, liabilities, stockholders' equity), built to
+fix one problem: connecting journal entries and adjustments to the financial
+statements and net income.
 
-Instructions: https://gu-27.github.io/html-module/html-3.html
+## The tools
 
-## What's in this folder
+| # | Page | What it is | Built from |
+|---|------|------------|------------|
+| 1 | `learn.html` | Chapter walkthroughs: every objective in Ch 8–11 with interactive visuals, net income callouts, and pop-ups showing how concepts connect across chapters | My Ch 8–11 lecture slides |
+| 2 | `flashcards.html` | 30 flashcards of key terms, rules, formulas and dates, each tagged with its slide number | My Ch 8–11 lecture slides |
+| 3 | `practice.html` | 30 practice exercises broken into 148 chained steps, with instant feedback and a "Walk me through it" tab on every step | My instructor's Ch 8–11 Practice Exercises (same numbers) |
 
-- `index.html` — your home page (keep this name)
-- `page1.html`, `page2.html`, `page3.html` — rename these to your own page names
-- `styles.css` — your brand: one file that styles every page linked to it
-- `img/` — your menu images (replace these with the ones you make in Excel)
+## Files
+
+- `index.html`: home page (problem statement → my tools → did it work?)
+- `learn.html` + `learn-ch8.js` … `learn-ch11.js` + `learn-xref.js`: Tool 1 (one content file per chapter, plus the cross-chapter pop-ups)
+- `flashcards.html` + `flashcards-data.js`: Tool 2
+- `practice.html` + `practice-problems.js`: Tool 3
+- `styles.css`: shared brand (Playfair Display font, navy and pastel blue)
+- `img/home.png`: the Home button used on every tool page
+
+## Hosting
+
+Plain HTML, CSS and JavaScript with no build step. Deployed from this GitHub repo
+through Cloudflare Pages, so every push to `main` updates the live site.
