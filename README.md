@@ -1,7 +1,7 @@
 # BMIS 235 · HTML-4 · Accounting Study Tools (Path 2)
 
 **By:** Caden Young
-**Live site:** _Cloudflare .pages.dev link goes here once deployed_
+**Live site:** https://bmis235-html-4.cyoung13.workers.dev
 
 Interactive study tools for Chapters 8–11 of my financial accounting class
 (receivables, long-lived assets, liabilities, stockholders' equity), built to
@@ -28,4 +28,4 @@ statements and net income.
 ## Hosting
 
 Plain HTML, CSS and JavaScript with no build step. Deployed from this GitHub repo
-through Cloudflare Pages, so every push to `main` updates the live site.
+through Cloudflare Workers, so every push to `main` updates the live site.
